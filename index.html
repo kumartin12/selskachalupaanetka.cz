@@ -73,7 +73,7 @@
 
   :focus-visible{outline:3px solid var(--red); outline-offset:3px;}
   header:not(.solid) :focus-visible, .hero :focus-visible, #video :focus-visible, #svatby :focus-visible,
-  #kontakt :focus-visible, footer :focus-visible, .cookie-banner :focus-visible, .lightbox :focus-visible{outline-color:var(--amber);}
+  #kontakt :focus-visible, footer :focus-visible, .lightbox :focus-visible{outline-color:var(--amber);}
   .skip-link{
     position:absolute; left:12px; top:-60px; z-index:500;
     background:var(--red); color:#fff; padding:10px 18px; border-radius:8px;
@@ -379,6 +379,11 @@
   .contact-block a:hover{text-decoration-color:var(--amber);}
   .map-frame{margin-top:34px; border-radius:12px; overflow:hidden; border:1px solid var(--line-lt);}
   .map-frame iframe{width:100%; height:280px; border:0; display:block; filter:grayscale(.35) contrast(1.05);}
+  .map-consent{min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:26px; text-align:center; background:rgba(0,0,0,.18);}
+  .map-consent p{margin:0; font-size:15px; line-height:1.55; max-width:44ch;}
+  .map-consent a{color:inherit; text-decoration:underline;}
+  form.inquiry .form-privacy{margin:14px 0 0; font-size:14px; color:var(--ink-soft);}
+  form.inquiry .form-privacy a{color:inherit; text-decoration:underline;}
   form.inquiry{background:var(--paper); color:var(--ink); border-radius:18px; padding:clamp(26px, 4vw, 44px); box-shadow:0 30px 60px -24px rgba(0,0,0,.6);}
   form.inquiry h3{font-size:2rem; margin-bottom:8px;}
   form.inquiry .hint{color:var(--ink-soft); font-size:15px; margin-bottom:26px;}
@@ -427,7 +432,6 @@
   .back-to-top:hover{background:var(--red);}
   .back-to-top svg{width:18px; height:18px;}
   .mobile-callbar{display:none;}
-  body.cookie-pending .mobile-callbar{display:none;}
 
   /* lightbox */
   .lightbox{position:fixed; inset:0; z-index:400; background:rgba(15,10,8,.95); display:flex; align-items:center; justify-content:center; padding:60px 20px; opacity:0; transition:opacity .25s ease;}
@@ -448,30 +452,6 @@
   body.lightbox-open{overflow:hidden;}
   body.lightbox-open header{opacity:0; pointer-events:none;}
 
-  /* cookies */
-  .cookie-banner{
-    position:fixed; left:20px; bottom:20px; z-index:300; width:min(560px, calc(100% - 40px));
-    background:var(--char-2); color:#fff; border:1px solid var(--line-lt); border-radius:18px; padding:20px 22px;
-    display:flex; flex-direction:column; gap:16px; box-shadow:0 24px 60px -16px rgba(0,0,0,.6);
-  }
-  .cookie-banner[hidden]{display:none;}
-  .cookie-banner-text p{margin:0; font-size:15px; line-height:1.55; color:rgba(255,255,255,.88);}
-  .cookie-banner-actions{display:flex; gap:10px; flex-wrap:wrap;}
-  .cookie-banner .btn{padding:11px 18px; font-size:15px; flex:1 1 auto;}
-  .cookie-banner .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.4);}
-  .cookie-banner .btn-ghost:hover{border-color:#fff;}
-  .cookie-modal{position:fixed; inset:0; z-index:301; background:rgba(20,14,11,.6); display:flex; align-items:center; justify-content:center; padding:20px;}
-  .cookie-modal[hidden]{display:none;}
-  .cookie-modal-panel{background:var(--paper); color:var(--ink); border-radius:18px; max-width:480px; width:100%; padding:30px; box-shadow:var(--shadow); max-height:86vh; overflow-y:auto;}
-  .cookie-modal-panel h3{font-size:1.6rem; margin-bottom:14px;}
-  .cookie-modal-panel > p{font-size:15px; color:var(--ink-soft); margin:0 0 16px;}
-  .cookie-cat{border-top:1px solid var(--line); padding:14px 0;}
-  .cookie-cat:first-of-type{border-top:0;}
-  .cookie-cat-head{display:flex; align-items:center; justify-content:space-between; font-weight:650; font-size:16px;}
-  .cookie-cat p{margin:6px 0 0; font-size:14.5px; color:var(--ink-soft);}
-  .cookie-cat input[type="checkbox"]{width:20px; height:20px; accent-color:var(--red);}
-  .cookie-modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:20px;}
-  .cookie-modal-actions .btn{padding:11px 20px; font-size:15px;}
 
   /* ================= RESPONZIVITA ================= */
   @media (min-width:1600px){ .phone-pill{display:inline-flex;} }
@@ -533,7 +513,6 @@
     .whatsapp-float{right:14px; bottom:76px; width:50px; height:50px;}
     .whatsapp-float svg{width:25px; height:25px;}
     .back-to-top{right:20px; bottom:136px; width:40px; height:40px;}
-    .cookie-banner{left:12px; right:12px; bottom:12px; width:auto;}
     .mobile-callbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:100; box-shadow:0 -8px 20px rgba(20,14,11,.3);}
     .mobile-callbar a{display:flex; align-items:center; justify-content:center; gap:8px; flex:1; padding:16px 10px; color:#fff; font-weight:650; font-size:15.5px; white-space:nowrap;}
     .mobile-callbar .callbar-call{background:var(--red);}
@@ -1056,7 +1035,10 @@
         </div>
         <div class="contact-block">
           <span class="cap">Firemní údaje</span>
-          <p>IČ: 14721881 · DIČ: 119-7110092044</p>
+          <p>Tomáš Tesař<br>
+          Sídlo: Nová Ves 12, 346 01 Horšovský Týn<br>
+          IČO: 14721881<br>
+          Zapsán v živnostenském rejstříku.</p>
         </div>
         <div class="contact-block">
           <span class="cap">Rezervace online</span>
@@ -1064,11 +1046,10 @@
         </div>
 
         <div class="map-frame reveal">
-          <iframe
-            src="https://www.google.com/maps?q=Selsk%C3%A1+chalupa+Anetka&ftid=0x470aa5006725d89d:0x1318aa805ca05c8f&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Mapa — Březí u Meclova 4, Domažlice"></iframe>
+          <div class="map-consent" id="mapConsent">
+            <p>Mapa se načte od společnosti Google až po kliknutí. Google tím získá vaši IP adresu a může ukládat cookies. <a href="ochrana-osobnich-udaju.html">Více informací</a></p>
+            <button type="button" class="btn btn-primary" id="mapLoadBtn">Zobrazit mapu</button>
+          </div>
         </div>
       </div>
 
@@ -1097,6 +1078,7 @@
           <textarea id="zprava" name="zprava" required placeholder="Termín pobytu, počet osob, typ pokoje…"></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Odeslat poptávku</button>
+        <p class="form-privacy">Údaje použijeme jen k vyřízení poptávky. Podrobnosti najdete v <a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>.</p>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -1131,9 +1113,9 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Selská chalupa Anetka</span>
-      <span>IČ: 14721881 · DIČ: 119-7110092044</span>
+      <span>Tomáš Tesař · IČO: 14721881</span>
       <span>Vytvořil <a href="https://www.pckucera.cz/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">pckucera.cz</a></span>
-      <span><a href="#" id="cookieSettingsReopen" style="color:inherit; text-decoration:underline;">Nastavení cookies</a></span>
+      <span><a href="ochrana-osobnich-udaju.html" style="color:inherit; text-decoration:underline;">Ochrana osobních údajů</a></span>
     </div>
   </div>
 </footer>
@@ -1165,49 +1147,6 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
   <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Další fotka">›</button>
-</div>
-
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Nastavení cookies" hidden>
-  <div class="cookie-banner-text">
-    <p><strong>Používáme cookies</strong> — nezbytné pro chod webu (např. zobrazení mapy) a se souhlasem i pro analýzu návštěvnosti a marketing.</p>
-  </div>
-  <div class="cookie-banner-actions">
-    <button type="button" class="btn btn-ghost" id="cookieSettingsBtn">Nastavení</button>
-    <button type="button" class="btn btn-ghost" id="cookieRejectBtn">Jen nezbytné</button>
-    <button type="button" class="btn btn-primary" id="cookieAcceptBtn">Přijmout vše</button>
-  </div>
-</div>
-
-<div class="cookie-modal" id="cookieModal" role="dialog" aria-modal="true" aria-label="Nastavení cookies" hidden>
-  <div class="cookie-modal-panel">
-    <h3>Nastavení cookies</h3>
-    <p>Vyberte, které kategorie cookies chcete povolit. Nastavení můžete kdykoliv změnit v patičce webu.</p>
-    <div class="cookie-cat">
-      <div class="cookie-cat-head">
-        <span>Nezbytné</span>
-        <input type="checkbox" checked disabled aria-label="Nezbytné cookies, vždy zapnuto">
-      </div>
-      <p>Nutné pro základní fungování webu (např. zobrazení mapy). Nelze vypnout.</p>
-    </div>
-    <div class="cookie-cat">
-      <div class="cookie-cat-head">
-        <span>Analytické</span>
-        <input type="checkbox" id="consentAnalytics">
-      </div>
-      <p>Pomáhají nám pochopit, jak web používáte (např. Google Analytics).</p>
-    </div>
-    <div class="cookie-cat">
-      <div class="cookie-cat-head">
-        <span>Marketingové</span>
-        <input type="checkbox" id="consentMarketing">
-      </div>
-      <p>Používají se pro cílenou reklamu (např. Facebook Pixel).</p>
-    </div>
-    <div class="cookie-modal-actions">
-      <button type="button" class="btn btn-ghost" id="cookieModalClose">Zrušit</button>
-      <button type="button" class="btn btn-primary" id="cookieModalSave">Uložit nastavení</button>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -1336,76 +1275,13 @@
     });
   })();
 
-  // cookie consent
-  const COOKIE_KEY = 'anetkaCookieConsent';
-
-  function getConsent(){
-    try{
-      const raw = localStorage.getItem(COOKIE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    }catch(e){ return null; }
-  }
-  function saveConsent(consent){
-    localStorage.setItem(COOKIE_KEY, JSON.stringify({ necessary:true, analytics:!!consent.analytics, marketing:!!consent.marketing, ts:Date.now() }));
-    applyConsent(consent);
-  }
-  function applyConsent(consent){
-    if (consent.analytics) loadAnalytics();
-    if (consent.marketing) loadMarketing();
-  }
-  function loadAnalytics(){
-    // TODO Martine: sem vlož skript Google Analytics / GA4, např.:
-    // const s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX'; s.async = true; document.head.appendChild(s);
-  }
-  function loadMarketing(){
-    // TODO Martine: sem vlož skript Facebook Pixel / jiného marketingového nástroje
-  }
-
-  const cookieBanner = document.getElementById('cookieBanner');
-  const cookieModal = document.getElementById('cookieModal');
-  const consentAnalytics = document.getElementById('consentAnalytics');
-  const consentMarketing = document.getElementById('consentMarketing');
-
-  function openCookieModal(existing){
-    consentAnalytics.checked = !!(existing && existing.analytics);
-    consentMarketing.checked = !!(existing && existing.marketing);
-    cookieModal.hidden = false;
-  }
-  function closeCookieModal(){ cookieModal.hidden = true; }
-  function hideCookieBanner(){
-    cookieBanner.hidden = true;
-    document.body.classList.remove('cookie-pending');
-  }
-
-  const existingConsent = getConsent();
-  if (!existingConsent){
-    document.body.classList.add('cookie-pending');
-    cookieBanner.hidden = false;
-  } else {
-    applyConsent(existingConsent);
-  }
-
-  document.getElementById('cookieAcceptBtn').addEventListener('click', () => {
-    saveConsent({ analytics:true, marketing:true });
-    hideCookieBanner();
-  });
-  document.getElementById('cookieRejectBtn').addEventListener('click', () => {
-    saveConsent({ analytics:false, marketing:false });
-    hideCookieBanner();
-  });
-  document.getElementById('cookieSettingsBtn').addEventListener('click', () => {
-    openCookieModal(existingConsent);
-  });
-  document.getElementById('cookieModalClose').addEventListener('click', closeCookieModal);
-  document.getElementById('cookieModalSave').addEventListener('click', () => {
-    const consent = { analytics:consentAnalytics.checked, marketing:consentMarketing.checked };
-    saveConsent(consent);
-    closeCookieModal();
-    hideCookieBanner();
-  });
-  document.getElementById('cookieSettingsReopen').addEventListener('click', (e) => {
-    e.preventDefault();
-    openCookieModal(getConsent());
+  // Google mapa se načte až po kliknutí (souhlas návštěvníka)
+  document.getElementById('mapLoadBtn').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.google.com/maps?q=Selsk%C3%A1+chalupa+Anetka&ftid=0x470aa5006725d89d:0x1318aa805ca05c8f&output=embed';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.title = 'Mapa — Březí u Meclova 4, Domažlice';
+    document.getElementById('mapConsent').replaceWith(f);
   });
 
   // ---------- reduced motion helper ----------
